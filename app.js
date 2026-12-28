@@ -16,7 +16,7 @@ var f=$('#qf');if(f)f.onsubmit=function(e){e.preventDefault();var t=en?{h:'Quote
  s=$$('#qf [name=s]:checked').map(function(x){return x.value}).join(en?', ':'، '),m=[t.h,t.n+f.n.value,t.c+f.c.value];if(s)m.push(t.s+s);if(f.d.value.trim())m.push(t.d+f.d.value.trim());m=encodeURIComponent(m.join('\n'));
  if(e.submitter&&e.submitter.value==='mail')location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.sub)+'&body='+m;else open('https://wa.me/'+f.dataset.wa+'?text='+m,'_blank','noopener')};
 /* التوظيف: يفتح إيميل جاهز، والمتقدم يرفق سيرته ويرسله */
-var j=$('#jf');if(j)j.onsubmit=function(e){e.preventDefault();var t=en?['Name: ','Mobile: ','City: ','Years of experience: ','Field: ','About: ']:['الاسم: ','الجوال: ','المدينة: ','سنوات الخبرة: ','المجال: ','نبذة: '],
- a=[j.n.value,j.t.value,j.c.value,j.y.value,$$('#jf [name=s]:checked').map(function(x){return x.value}).join(en?', ':'، '),j.d.value],m=[];a.forEach(function(x,i){if(x.trim())m.push(t[i]+x.trim())});
+var j=$('#jf'),job='';$$('[data-job]').forEach(function(b){b.onclick=function(){var n=$('#jn');job=b.dataset.job;n.textContent=n.dataset.t+job;n.hidden=false;j.scrollIntoView({block:'center'});j.n.focus({preventScroll:true})}});if(j)j.onsubmit=function(e){e.preventDefault();var t=en?['Name: ','Mobile: ','City: ','Years of experience: ','Job: ','About: ']:['الاسم: ','الجوال: ','المدينة: ','سنوات الخبرة: ','الوظيفة: ','نبذة: '],
+ a=[j.n.value,j.t.value,j.c.value,j.y.value,job,j.d.value],m=[];a.forEach(function(x,i){if(x.trim())m.push(t[i]+x.trim())});
  location.href='mailto:'+j.dataset.mail+'?subject='+encodeURIComponent(j.dataset.sub+' - '+j.n.value.trim())+'&body='+encodeURIComponent(m.join('\r\n'))};
 })();
