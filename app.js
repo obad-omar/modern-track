@@ -1,6 +1,6 @@
 (function(){
 var D=document,$=function(s){return D.querySelector(s)},$$=function(s){return [].slice.call(D.querySelectorAll(s))},en=D.documentElement.lang==='en';
-function sc(){$('.top').classList.toggle('sc',scrollY>50);$('.bar').classList.toggle('sc',scrollY>innerHeight*.6)}addEventListener('scroll',sc,{passive:true});sc();
+function sc(){$('.top').classList.toggle('sc',scrollY>50)}addEventListener('scroll',sc,{passive:true});sc();
 D.addEventListener('click',function(e){var m=$('.menu[open]');if(m&&!m.contains(e.target))m.open=false});
 D.addEventListener('keydown',function(e){var m=$('.menu[open]');if(m&&e.key==='Escape'){m.open=false;m.firstElementChild.focus()}});
 /* الفيديو ينزل بعد اكتمال الصفحة، والصورة تظهر فوراً */
