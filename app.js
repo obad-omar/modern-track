@@ -15,4 +15,8 @@ var c=$('#cut');if(c){var set=function(k){c.dataset.on=k;$$('.lay button').forEa
 var f=$('#qf');if(f)f.onsubmit=function(e){e.preventDefault();var t=en?{h:'Quote request',n:'Name: ',c:'Location: ',s:'Work: ',d:'Details: '}:{h:'طلب عرض سعر',n:'الاسم: ',c:'الموقع: ',s:'نوع العمل: ',d:'التفاصيل: '},
  s=$$('#qf [name=s]:checked').map(function(x){return x.value}).join(en?', ':'، '),m=[t.h,t.n+f.n.value,t.c+f.c.value];if(s)m.push(t.s+s);if(f.d.value.trim())m.push(t.d+f.d.value.trim());m=encodeURIComponent(m.join('\n'));
  if(e.submitter&&e.submitter.value==='mail')location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.sub)+'&body='+m;else open('https://wa.me/'+f.dataset.wa+'?text='+m,'_blank','noopener')};
+/* التوظيف: يفتح إيميل جاهز، والمتقدم يرفق سيرته ويرسله */
+var j=$('#jf');if(j)j.onsubmit=function(e){e.preventDefault();var t=en?['Name: ','Mobile: ','City: ','Years of experience: ','Field: ','About: ']:['الاسم: ','الجوال: ','المدينة: ','سنوات الخبرة: ','المجال: ','نبذة: '],
+ a=[j.n.value,j.t.value,j.c.value,j.y.value,$$('#jf [name=s]:checked').map(function(x){return x.value}).join(en?', ':'، '),j.d.value],m=[];a.forEach(function(x,i){if(x.trim())m.push(t[i]+x.trim())});
+ location.href='mailto:'+j.dataset.mail+'?subject='+encodeURIComponent(j.dataset.sub+' - '+j.n.value.trim())+'&body='+encodeURIComponent(m.join('\r\n'))};
 })();
